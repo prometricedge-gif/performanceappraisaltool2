@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭐ Performance Appraisal System · Financial Year 2025-26</title>
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #0a0c10;
+            --bg-secondary: #0f172a;
+            --bg-tertiary: #1a2538;
+            --text-primary: #e5e9f0;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --accent-info: #06b6d4;
+            --border-color: #334155;
+            --card-bg: #1e293b;
+            --rating-5: #10b981;
+            --rating-4: #3b82f6;
+            --rating-3: #f59e0b;
+            --rating-2: #f97316;
+            --rating-1: #ef4444;
+            --gold: #fbbf24;
+            --silver: #94a3b8;
+            --bronze: #b45309;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-primary: #2563eb;
+            --accent-secondary: #7c3aed;
+            --accent-success: #059669;
+            --accent-warning: #d97706;
+            --accent-danger: #dc2626;
+            --accent-info: #0891b2;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --rating-5: #059669;
+            --rating-4: #2563eb;
+            --rating-3: #d97706;
+            --rating-2: #ea580c;
+            --rating-1: #dc2626;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 24px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        /* Professional Header with Gradient */
+        .master-header {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header-title .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .header-stat {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .header-stat:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .header-stat .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .header-stat .label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.05);
+        }
+
+        .data-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 40px;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .data-status.saved { color: var(--accent-success); }
+        .data-status i { font-size: 1rem; }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .action-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn:hover::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary { background: var(--accent-primary); color: white; }
+        .btn-success { background: var(--accent-success); color: white; }
+        .btn-warning { background: var(--accent-warning); color: white; }
+        .btn-danger { background: var(--accent-danger); color: white; }
+        .btn-purple { background: var(--accent-secondary); color: white; }
+        .btn-info { background: var(--accent-info); color: white; }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            background: var(--bg-secondary);
+            padding: 8px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-tab.active {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-tab.active::before {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { width: 0; opacity: 0; }
+            to { width: 30%; opacity: 1; }
+        }
+
+        .nav-tab.admin-tab {
+            background: linear-gradient(135deg, var(--accent-warning), var(--accent-danger));
+            color: white;
+        }
+        .nav-tab.config-tab {
+            background: linear-gradient(135deg, var(--accent-success), var(--accent-primary));
+            color: white;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.5s ease; }
+
+        /* Year Selector */
+        .year-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            align-items: center;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .year-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .year-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .year-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .add-year-btn {
+            background: linear-gradient(135deg, var(--accent-success), var(--accent-primary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            margin-left: auto;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .add-year-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Month Selector */
+        .month-selector {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            justify-content: center;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .month-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .month-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .month-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Rating Summary Cards */
+        .rating-summary {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: zoomIn 0.5s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .rating-card {
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .rating-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .rating-card .count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .rating-card .percent {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        /* Performance Table */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1800px;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            font-size: 0.9rem;
+        }
+
+        th:first-child { border-top-left-radius: 16px; }
+        th:last-child { border-top-right-radius: 16px; }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: background-color 0.2s;
+        }
+
+        tr {
+            transition: all 0.2s;
+        }
+
+        tr:hover td {
+            background: var(--bg-tertiary);
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .rating-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .rating-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .rating-5-badge { background: var(--rating-5); }
+        .rating-4-badge { background: var(--rating-4); }
+        .rating-3-badge { background: var(--rating-3); }
+        .rating-2-badge { background: var(--rating-2); }
+        .rating-1-badge { background: var(--rating-1); }
+
+        .edit-btn, .delete-btn {
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .edit-btn { color: var(--accent-primary); }
+        .delete-btn { color: var(--accent-danger); }
+        .edit-btn:hover, .delete-btn:hover { 
+            transform: scale(1.3) rotate(5deg);
+            filter: brightness(1.2);
+        }
+
+        /* Subjective Section */
+        .subjective-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .subjective-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .subjective-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .subjective-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .subjective-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-color: var(--accent-primary);
+        }
+
+        .subjective-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            margin: 10px 0;
+        }
+
+        .rating-stars i {
+            color: var(--accent-warning);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .rating-stars i:hover {
+            transform: scale(1.3);
+            filter: brightness(1.2);
+        }
+
+        /* Manager Section */
+        .manager-section {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            border: 2px solid var(--accent-primary);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .manager-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .manager-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .manager-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .manager-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .manager-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-primary);
+        }
+
+        .manager-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--accent-primary);
+        }
+
+        .manager-role {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .kra-progress {
+            margin: 15px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* Employee Grid */
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .employee-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .employee-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .employee-card.inactive {
+            opacity: 0.6;
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--accent-danger) 10%);
+        }
+
+        .employee-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .employee-card:hover .employee-avatar {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .employee-info { flex: 1; }
+        .employee-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .employee-status {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+        }
+        .status-active { background: var(--accent-success); color: white; }
+        .status-inactive { background: var(--accent-danger); color: white; }
+
+        /* Config Panel */
+        .config-panel {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+            border: 2px solid var(--accent-success);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .config-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .config-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-success), var(--accent-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .config-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .config-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-color: var(--accent-success);
+        }
+
+        .config-card h3 {
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .config-field { margin-bottom: 20px; }
+        .config-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .config-field input, .config-field select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .config-field input:focus, .config-field select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            transform: scale(1.02);
+        }
+
+        .weightage-slider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .weightage-slider input[type="range"] { 
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border-color);
+        }
+        .weightage-slider input[type="range"]::-webkit-slider-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .weightage-slider input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+
+        .weightage-value {
+            min-width: 50px;
+            text-align: right;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .rating-thresholds {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .threshold-item { text-align: center; }
+        .threshold-item input {
+            width: 80px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .config-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 10px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .config-checkbox:hover {
+            background: var(--bg-secondary);
+            transform: translateX(5px);
+        }
+
+        .config-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent-success);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideInModal 0.3s ease;
+        }
+
+        @keyframes slideInModal {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h2 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-form { display: grid; gap: 15px; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            transform: scale(1.02);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 14px 28px;
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast.show { display: flex; }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+
+        .chart-container:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .master-header { flex-direction: column; text-align: center; }
+            .action-bar { flex-direction: column; }
+            .rating-summary { grid-template-columns: repeat(2, 1fr); }
+            .year-selector { justify-content: center; }
+            .add-year-btn { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="master-header">
+        <div class="header-title">
+            <h1>⭐ Performance Appraisal System</h1>
+            <div class="badge">
+                <i class="fas fa-calendar-alt"></i> Financial Year <span id="currentFYDisplay">2025-2026</span>
+                <span style="margin-left: 10px;">|</span>
+                <i class="fas fa-users" style="margin-left: 10px;"></i> <span id="activeEmployeeCount">23</span> Active Agents
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="header-stat">
+                <div class="number" id="ytdAvgRating">3.2</div>
+                <div class="label">YTD Avg Rating</div>
+            </div>
+            <div class="header-stat">
+                <div class="number" id="topPerformer">Mohit M.</div>
+                <div class="label">Top Performer</div>
+            </div>
+            <div class="header-stat">
+                <div class="number" id="appraisalMonth">Nov</div>
+                <div class="label">Current Month</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="data-status saved" id="dataSaveStatus">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span id="dataStatusText">All data saved</span>
+            </div>
+            <div class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+                <span>Theme</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <div class="action-group">
+            <button class="btn btn-primary" onclick="downloadTemplate()">
+                <i class="fas fa-file-excel"></i> Download Template
+            </button>
+            <button class="btn btn-success" onclick="document.getElementById('uploadProductivity').click()">
+                <i class="fas fa-upload"></i> Upload Data
+            </button>
+            <button class="btn btn-warning" onclick="exportAppraisalReport()">
+                <i class="fas fa-download"></i> Export Report
+            </button>
+        </div>
+        <div class="action-group">
+            <button class="btn" onclick="openAddEmployeeModal()">
+                <i class="fas fa-user-plus"></i> Add Agent
+            </button>
+            <button class="btn" onclick="switchTab('employees')">
+                <i class="fas fa-users-cog"></i> Manage Agents
+            </button>
+            <button class="btn btn-purple" onclick="switchTab('config')">
+                <i class="fas fa-cog"></i> Configuration
+            </button>
+            <button class="btn btn-danger" onclick="clearAllSavedData()">
+                <i class="fas fa-trash-alt"></i> Clear Data
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('monthly')">
+            <i class="fas fa-calendar-day"></i> Monthly View
+        </button>
+        <button class="nav-tab" onclick="switchTab('fy')">
+            <i class="fas fa-chart-line"></i> FY Overview
+        </button>
+        <button class="nav-tab" onclick="switchTab('trend')">
+            <i class="fas fa-chart-bar"></i> Individual Trend
+        </button>
+        <button class="nav-tab" onclick="switchTab('subjective')">
+            <i class="fas fa-star"></i> Subjective Ratings
+        </button>
+        <button class="nav-tab" onclick="switchTab('employees')">
+            <i class="fas fa-users"></i> Employee Management
+        </button>
+        <button class="nav-tab admin-tab" id="adminTabBtn" onclick="switchTab('admin')">
+            <i class="fas fa-crown"></i> Admin
+        </button>
+        <button class="nav-tab config-tab" onclick="switchTab('config')">
+            <i class="fas fa-sliders-h"></i> Config
+        </button>
+    </div>
+
+    <!-- Year Selector -->
+    <div class="year-selector" id="yearSelector"></div>
+
+    <!-- ========== MONTHLY VIEW SECTION ========= -->
+    <div id="monthly-section" class="section active">
+        <div class="month-selector" id="monthSelector"></div>
+        <div class="rating-summary" id="ratingSummary">
+            <div class="rating-card" style="background: var(--rating-5);">
+                <div class="count" id="count5">0</div>
+                <div class="percent" id="pct5">0%</div>
+                <div>⭐ 5 Star - Outstanding</div>
+            </div>
+            <div class="rating-card" style="background: var(--rating-4);">
+                <div class="count" id="count4">0</div>
+                <div class="percent" id="pct4">0%</div>
+                <div>⭐⭐ 4 Star - Exceeds</div>
+            </div>
+            <div class="rating-card" style="background: var(--rating-3);">
+                <div class="count" id="count3">0</div>
+                <div class="percent" id="pct3">0%</div>
+                <div>⭐⭐⭐ 3 Star - Meets</div>
+            </div>
+            <div class="rating-card" style="background: var(--rating-2);">
+                <div class="count" id="count2">0</div>
+                <div class="percent" id="pct2">0%</div>
+                <div>⭐⭐⭐⭐ 2 Star - Needs Improvement</div>
+            </div>
+            <div class="rating-card" style="background: var(--rating-1);">
+                <div class="count" id="count1">0</div>
+                <div class="percent" id="pct1">0%</div>
+                <div>⭐⭐⭐⭐⭐ 1 Star - Poor</div>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table id="ratingsTable">
+                <thead>
+                    <tr>
+                        <th>Emp Code</th><th>Name</th><th>Team</th><th>Process</th>
+                        <th>Achievement %</th><th>Total Tasks</th><th>Target</th>
+                        <th>Prod %</th><th>CSAT</th><th>Attendance %</th>
+                        <th>Auto</th><th>TL</th><th>Final</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ratingsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ========== FY OVERVIEW SECTION ========= -->
+    <div id="fy-section" class="section">
+        <div class="subjective-section">
+            <h2 style="margin-bottom: 20px;">📊 Financial Year <span id="fyYearDisplay">2025-2026</span> Summary</h2>
+            <div class="rating-summary" id="fyRatingSummary">
+                <div class="rating-card" style="background: var(--rating-5);">
+                    <div class="count" id="fyCount5">0</div><div class="percent" id="fyPct5">0%</div><div>5 Star</div>
+                </div>
+                <div class="rating-card" style="background: var(--rating-4);">
+                    <div class="count" id="fyCount4">0</div><div class="percent" id="fyPct4">0%</div><div>4 Star</div>
+                </div>
+                <div class="rating-card" style="background: var(--rating-3);">
+                    <div class="count" id="fyCount3">0</div><div class="percent" id="fyPct3">0%</div><div>3 Star</div>
+                </div>
+                <div class="rating-card" style="background: var(--rating-2);">
+                    <div class="count" id="fyCount2">0</div><div class="percent" id="fyPct2">0%</div><div>2 Star</div>
+                </div>
+                <div class="rating-card" style="background: var(--rating-1);">
+                    <div class="count" id="fyCount1">0</div><div class="percent" id="fyPct1">0%</div><div>1 Star</div>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Employee</th><th>Status</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Avg</th><th>Final</th></tr></thead>
+                    <tbody id="fyTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== INDIVIDUAL TREND SECTION ========= -->
+    <div id="trend-section" class="section">
+        <div class="subjective-section">
+            <h2 style="margin-bottom: 20px;">📈 Individual Performance Analysis</h2>
+            <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+                <select id="employeeSelect" style="flex: 2; padding: 12px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 10px;">
+                    <option value="">Select Employee</option>
+                </select>
+                <button class="btn btn-primary" onclick="loadEmployeeTrend()">
+                    <i class="fas fa-chart-line"></i> Load Analysis
+                </button>
+            </div>
+            <div class="chart-container" style="height: 400px;">
+                <canvas id="employeeTrendChart"></canvas>
+            </div>
+            <div id="employeeSubjectiveSection" style="margin-top: 30px; display: none;">
+                <h3 style="margin-bottom: 15px;">✏️ Team Leader Subjective Assessment</h3>
+                <div class="subjective-grid" id="subjectiveRatings"></div>
+                <button class="btn btn-success" onclick="saveSubjectiveRatings()" style="margin-top: 20px;">
+                    <i class="fas fa-save"></i> Save Subjective Ratings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SUBJECTIVE RATINGS SECTION ========= -->
+    <div id="subjective-section" class="section">
+        <div class="subjective-section">
+            <div class="subjective-header">
+                <h2><i class="fas fa-star"></i> Team Leader Subjective Ratings</h2>
+                <button class="btn btn-primary" onclick="exportSubjectiveRatings()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Employee</th><th>Team Work</th><th>Comm</th><th>Initiative</th><th>Attitude</th><th>Discipline</th><th>Overall</th><th>Comments</th><th>Actions</th></tr></thead>
+                    <tbody id="subjectiveTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== EMPLOYEE MANAGEMENT SECTION ========= -->
+    <div id="employees-section" class="section">
+        <div class="subjective-section">
+            <div class="subjective-header">
+                <h2><i class="fas fa-users-cog"></i> Employee Management</h2>
+                <button class="btn btn-primary" onclick="openAddEmployeeModal()">
+                    <i class="fas fa-user-plus"></i> Add New Agent
+                </button>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="employeeSearch" placeholder="🔍 Search by name or code..." 
+                       style="width: 100%; padding: 15px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 12px;">
+            </div>
+            <div class="employee-grid" id="employeeGrid"></div>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN SECTION ========= -->
+    <div id="admin-section" class="section">
+        <div class="manager-section">
+            <div class="manager-header">
+                <div class="manager-icon"><i class="fas fa-crown"></i></div>
+                <div>
+                    <h2 style="font-size: 1.8rem;">Senior Management KRA Dashboard</h2>
+                    <p style="color: var(--text-secondary);">Visible only to Mohammed Waseem</p>
+                </div>
+            </div>
+            <div class="manager-grid" id="managerGrid"></div>
+        </div>
+    </div>
+
+    <!-- ========== CONFIGURATION SECTION ========= -->
+    <div id="config-section" class="section">
+        <div class="config-panel">
+            <div class="config-header">
+                <div class="config-icon"><i class="fas fa-sliders-h"></i></div>
+                <div>
+                    <h2 style="font-size: 1.8rem;">System Configuration</h2>
+                    <p style="color: var(--text-secondary);">Customize rating logic, weightages, and financial years</p>
+                </div>
+            </div>
+            <div class="config-grid">
+                <!-- Rating Weightages -->
+                <div class="config-card">
+                    <h3><i class="fas fa-weight-hanging"></i> Rating Weightages</h3>
+                    <div class="config-field">
+                        <label>Productivity Weightage (%)</label>
+                        <div class="weightage-slider">
+                            <input type="range" id="prodWeight" min="0" max="100" value="50" oninput="updateWeightage('prod', this.value)">
+                            <span class="weightage-value" id="prodWeightValue">50%</span>
+                        </div>
+                    </div>
+                    <div class="config-field">
+                        <label>CSAT Weightage (%)</label>
+                        <div class="weightage-slider">
+                            <input type="range" id="csatWeight" min="0" max="100" value="30" oninput="updateWeightage('csat', this.value)">
+                            <span class="weightage-value" id="csatWeightValue">30%</span>
+                        </div>
+                    </div>
+                    <div class="config-field">
+                        <label>Attendance Weightage (%)</label>
+                        <div class="weightage-slider">
+                            <input type="range" id="attWeight" min="0" max="100" value="20" oninput="updateWeightage('att', this.value)">
+                            <span class="weightage-value" id="attWeightValue">20%</span>
+                        </div>
+                    </div>
+                    <div class="config-field">
+                        <label>Total Weightage</label>
+                        <div class="weightage-slider">
+                            <span class="weightage-value" id="totalWeightage">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating Thresholds -->
+                <div class="config-card">
+                    <h3><i class="fas fa-chart-line"></i> Rating Thresholds</h3>
+                    <div class="rating-thresholds">
+                        <div class="threshold-item"><label>5 Star</label><input type="number" id="threshold5" min="0" max="100" value="95" onchange="updateThresholds()"></div>
+                        <div class="threshold-item"><label>4 Star</label><input type="number" id="threshold4" min="0" max="100" value="85" onchange="updateThresholds()"></div>
+                        <div class="threshold-item"><label>3 Star</label><input type="number" id="threshold3" min="0" max="100" value="70" onchange="updateThresholds()"></div>
+                        <div class="threshold-item"><label>2 Star</label><input type="number" id="threshold2" min="0" max="100" value="50" onchange="updateThresholds()"></div>
+                        <div class="threshold-item"><label>1 Star</label><input type="number" id="threshold1" min="0" max="100" value="0" readonly></div>
+                    </div>
+                </div>
+
+                <!-- Financial Year Settings -->
+                <div class="config-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Financial Year Settings</h3>
+                    <div class="config-field">
+                        <label>Current Financial Year</label>
+                        <select id="currentFY" onchange="changeCurrentFY()"></select>
+                    </div>
+                    <div class="config-checkbox">
+                        <input type="checkbox" id="showAddYearBtn" checked onchange="toggleAddYearButton()">
+                        <label for="showAddYearBtn">Show "Add New Year" button</label>
+                    </div>
+                    <div class="config-checkbox">
+                        <input type="checkbox" id="autoSaveData" checked onchange="toggleAutoSave()">
+                        <label for="autoSaveData">Auto-save monthly data to browser</label>
+                    </div>
+                </div>
+
+                <!-- Rating Labels -->
+                <div class="config-card">
+                    <h3><i class="fas fa-tag"></i> Rating Labels</h3>
+                    <div class="config-field"><label>5 Star</label><input type="text" id="label5" value="Outstanding"></div>
+                    <div class="config-field"><label>4 Star</label><input type="text" id="label4" value="Exceeds Expectations"></div>
+                    <div class="config-field"><label>3 Star</label><input type="text" id="label3" value="Meets Expectations"></div>
+                    <div class="config-field"><label>2 Star</label><input type="text" id="label2" value="Needs Improvement"></div>
+                    <div class="config-field"><label>1 Star</label><input type="text" id="label1" value="Poor - Action Required"></div>
+                </div>
+
+                <!-- Save Configuration -->
+                <div class="config-card" style="grid-column: span 2;">
+                    <h3><i class="fas fa-save"></i> Save Configuration</h3>
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-success" onclick="saveConfiguration()"><i class="fas fa-save"></i> Save All</button>
+                        <button class="btn btn-warning" onclick="resetToDefault()"><i class="fas fa-undo"></i> Reset</button>
+                        <button class="btn btn-primary" onclick="exportConfiguration()"><i class="fas fa-download"></i> Export</button>
+                        <button class="btn" onclick="document.getElementById('importConfig').click()"><i class="fas fa-upload"></i> Import</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Inputs -->
+    <input type="file" id="uploadProductivity" accept=".csv,.xlsx,.xls" style="display: none;">
+    <input type="file" id="importConfig" accept=".json" style="display: none;">
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Agent</h2>
+                <button class="modal-close" onclick="closeEmployeeModal()">&times;</button>
+            </div>
+            <div class="modal-form">
+                <div class="form-group"><label>Employee Code</label><input type="text" id="empCode" placeholder="e.g., 944246"></div>
+                <div class="form-group"><label>Full Name</label><input type="text" id="empName" placeholder="e.g., Bhawana Kella"></div>
+                <div class="form-group"><label>Team</label><input type="text" id="empTeam" placeholder="e.g., Customer Support"></div>
+                <div class="form-group"><label>Process</label><select id="empProcess"><option value="Inbound">Inbound</option><option value="Outbound">Outbound</option><option value="Support">Support</option></select></div>
+                <div class="form-group"><label>Status</label><select id="empStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+                <div class="form-group"><label>Joining Date</label><select id="empJoinMonth"></select></div>
+                <div class="modal-actions"><button class="btn btn-success" onclick="saveEmployee()">Save</button><button class="btn" onclick="closeEmployeeModal()">Cancel</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="addYearModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Financial Year</h2>
+                <button class="modal-close" onclick="closeAddYearModal()">&times;</button>
+            </div>
+            <div class="modal-form">
+                <div class="form-group"><label>Year Label</label><input type="text" id="newYearLabel" placeholder="e.g., 2028-2029" value="2028-2029"></div>
+                <div class="form-group"><label>Start Month</label><select id="newYearStartMonth"><option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option><option value="3" selected>Apr</option><option value="4">May</option><option value="5">Jun</option><option value="6">Jul</option><option value="7">Aug</option><option value="8">Sep</option><option value="9">Oct</option><option value="10">Nov</option><option value="11">Dec</option></select></div>
+                <div class="form-group"><label>Number of Months</label><input type="number" id="newYearMonths" min="1" max="12" value="12"></div>
+                <div class="form-group"><label><input type="checkbox" id="copyData" checked> Copy data structure</label></div>
+                <div class="modal-actions"><button class="btn btn-success" onclick="createNewFinancialYear()"><i class="fas fa-plus-circle"></i> Create Year</button><button class="btn" onclick="closeAddYearModal()">Cancel</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle" style="color: #10b981;"></i><span id="toastMessage">Action completed successfully</span></div>
+</div>
+
+<script>
+    // ========== COMPLETE JAVASCRIPT - ALL FUNCTIONS WORKING ==========
+    const ADMIN_USER = "Mohammed Waseem";
+    
+    // System Configuration
+    let systemConfig = {
+        currentFY: "2025-2026",
+        fyStartMonth: 3,
+        fyMonths: 12,
+        weightages: { productivity: 50, csat: 30, attendance: 20 },
+        thresholds: { 5: 95, 4: 85, 3: 70, 2: 50, 1: 0 },
+        labels: { 5: "Outstanding", 4: "Exceeds Expectations", 3: "Meets Expectations", 2: "Needs Improvement", 1: "Poor - Action Required" },
+        ui: { showAddYearBtn: true, autoSaveData: true }
+    };
+
+    // Financial Years Data Structure
+    let financialYears = {
+        "2025-2026": {
+            months: ["Apr 2025", "May 2025", "Jun 2025", "Jul 2025", "Aug 2025", "Sep 2025", 
+                     "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026"],
+            data: {}
+        },
+        "2026-2027": {
+            months: ["Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", 
+                     "Oct 2026", "Nov 2026", "Dec 2026", "Jan 2027", "Feb 2027", "Mar 2027"],
+            data: {}
+        },
+        "2027-2028": {
+            months: ["Apr 2027", "May 2027", "Jun 2027", "Jul 2027", "Aug 2027", "Sep 2027", 
+                     "Oct 2027", "Nov 2027", "Dec 2027", "Jan 2028", "Feb 2028", "Mar 2028"],
+            data: {}
+        }
+    };
+
+    // Employee Data
+    let employees = [
+        { code: "935302", name: "Neelam Agarwal", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "935756", name: "Pooja Mali", team: "Welcome +Trade Mobi", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "938063", name: "Anita Devi", team: "EKYC Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "939942", name: "Lata Devi", team: "Trade Confirmation", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "940428", name: "Komal Kanwar", team: "Insurance Renewal", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "942002", name: "Mohit Mehta", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "942864", name: "Neha Tak", team: "Welcome +Trade Mobi", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "944246", name: "Bhawana Kella", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "945384", name: "Bhagyashri Vyas", team: "EKYC Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "946475", name: "Puran Tak", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "946386", name: "Mohak Trivedi", team: "Branch Support", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "946685", name: "Shreya Karwa", team: "Insurance Renewal", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "946998", name: "Sandeep Gahlot", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "946862", name: "Harshita Kachhawaha", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "947382", name: "Jatin Nayak", team: "Branch Support", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "947754", name: "Abhinash Singh", team: "ARGFL Calling", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "948505", name: "Shyam Kella", team: "Pool", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "948785", name: "Gajendra Singh", team: "Customer Support", process: "Inbound", status: "active", joined: "Apr 2025" },
+        { code: "948897", name: "Rahul Singh", team: "Trade Confirmation", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "949307", name: "Suraj Singh", team: "ARGFL Calling", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "949294", name: "Priyanka Ganchha", team: "ARGFL Calling", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "949483", name: "Vivek Soni", team: "Branch Support", process: "Outbound", status: "active", joined: "Apr 2025" },
+        { code: "949228", name: "Radhika Birla", team: "ARGFL Calling", process: "Outbound", status: "active", joined: "Apr 2025" }
+    ];
+
+    // November 2025 Data
+    const nov2025Data = [
+        { code: "944246", name: "Bhawana Kella", team: "Customer Support", process: "Inbound", inbound: 349, outbound: 13, email: 507, total: 869, workingDays: 23, absent: 1, present: 22, target: 1100, csat: 2.14 },
+        { code: "946862", name: "Harshita Kachhawaha", team: "Customer Support", process: "Inbound", inbound: 274, outbound: 59, email: 890, total: 1223, workingDays: 23, absent: 1, present: 22, target: 1232, csat: 1.78 },
+        { code: "936167", name: "Kavita Mallick", team: "Customer Support", process: "Inbound", inbound: 12, outbound: 3, email: 27, total: 42, workingDays: 23, absent: 1, present: 22, target: 50, csat: 2.00 },
+        { code: "942002", name: "Mohit Mehta", team: "Customer Support", process: "Inbound", inbound: 604, outbound: 206, email: 164, total: 974, workingDays: 23, absent: 3, present: 20, target: 1000, csat: 2.28 },
+        { code: "935302", name: "Neelam Agarwal", team: "Customer Support", process: "Inbound", inbound: 526, outbound: 50, email: 115, total: 691, workingDays: 23, absent: 2, present: 21, target: 1050, csat: 2.75 },
+        { code: "946475", name: "Puran Tak", team: "Customer Support", process: "Inbound", inbound: 628, outbound: 163, email: 139, total: 930, workingDays: 23, absent: 1, present: 22, target: 1100, csat: 2.27 },
+        { code: "948785", name: "Gajendra Singh", team: "Customer Support", process: "Inbound", inbound: 474, outbound: 89, email: 285, total: 848, workingDays: 23, absent: 2, present: 21, target: 1050, csat: 2.31 },
+        { code: "946998", name: "Sandeep Gahlot", team: "Customer Support", process: "Inbound", inbound: 229, outbound: 139, email: 366, total: 734, workingDays: 23, absent: 4, present: 19, target: 950, csat: 1.44 },
+        { code: "938063", name: "Anita Devi", team: "EKYC Support", process: "Inbound", inbound: 296, outbound: 59, email: 382, total: 737, workingDays: 23, absent: 1, present: 22, target: 880, csat: 3.00 },
+        { code: "945384", name: "Bhagyashri Vyas", team: "EKYC Support", process: "Inbound", inbound: 272, outbound: 31, email: 384, total: 687, workingDays: 23, absent: 0, present: 23, target: 805, csat: 3.00 },
+        { code: "947382", name: "Jatin Nayak", team: "Branch Support", process: "Outbound", inbound: 0, outbound: 450, email: 1500, total: 1950, workingDays: 23, absent: 6, present: 17, target: 1700, csat: 3.00 },
+        { code: "942864", name: "Neha Tak", team: "Welcome +Trade Mobi", process: "Outbound", inbound: 0, outbound: 5061, email: 10, total: 5071, workingDays: 23, absent: 1, present: 22, target: 5060, csat: 3.00 },
+        { code: "940428", name: "Komal Kanwar", team: "Insurance Renewal", process: "Outbound", inbound: 0, outbound: 5274, email: 10, total: 5284, workingDays: 23, absent: 1, present: 22, target: 5060, csat: 3.00 }
+    ];
+
+    // Initialize data for current FY
+    financialYears["2025-2026"].data = {
+        "Apr 2025": [], "May 2025": [], "Jun 2025": [], "Jul 2025": [], "Aug 2025": [], "Sep 2025": [],
+        "Oct 2025": [], "Nov 2025": nov2025Data, "Dec 2025": [], "Jan 2026": [], "Feb 2026": [], "Mar 2026": []
+    };
+
+    // Subjective ratings storage
+    let subjectiveRatings = JSON.parse(localStorage.getItem('subjectiveRatings')) || {};
+
+    // Current selections
+    let currentFY = "2025-2026";
+    let currentMonth = "Nov 2025";
+    let currentUser = "Mohammed Waseem";
+    let employeeChart;
+    let currentEditEmployee = null;
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSavedConfig();
+        loadAllSavedData();
+        updateYearSelector();
+        updateMonthSelector();
+        updateEmployeeGrid();
+        updateMonthlyDisplay();
+        updateFYDisplay();
+        populateEmployeeSelect();
+        populateSubjectiveTable();
+        populateJoinMonthSelect();
+        loadSavedTheme();
+        checkAdminAccess();
+        updateConfigUI();
+        updateManagerGrid();
+        
+        document.getElementById('importConfig').addEventListener('change', importConfiguration);
+        document.getElementById('uploadProductivity').addEventListener('change', handleProductivityUpload);
+        document.getElementById('employeeSearch').addEventListener('input', updateEmployeeGrid);
+        
+        window.addEventListener('beforeunload', function() { saveAllData(); });
+    });
+
+    // ========== THEME ==========
+    function loadSavedTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+    }
+
+    window.toggleTheme = function() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        showToast(`Switched to ${newTheme} mode`);
+    };
+
+    // ========== TOAST ==========
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ========== TAB SWITCHING ==========
+    window.switchTab = function(tab) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        
+        const tabs = {
+            'monthly': 0, 'fy': 1, 'trend': 2, 'subjective': 3, 
+            'employees': 4, 'admin': 5, 'config': 6
+        };
+        
+        document.querySelectorAll('.nav-tab')[tabs[tab]].classList.add('active');
+        document.getElementById(tab + '-section').classList.add('active');
+        
+        if (tab === 'employees') updateEmployeeGrid();
+        if (tab === 'subjective') populateSubjectiveTable();
+        if (tab === 'admin') updateManagerGrid();
+    };
+
+    // ========== ADMIN ACCESS ==========
+    function checkAdminAccess() {
+        const adminTab = document.getElementById('adminTabBtn');
+        adminTab.style.display = currentUser === "Mohammed Waseem" ? 'flex' : 'none';
+    }
+
+    // ========== AUTO-SAVE FUNCTIONS ==========
+    function loadAllSavedData() {
+        const savedData = localStorage.getItem('financialYearsData');
+        if (savedData) {
+            try {
+                const parsed = JSON.parse(savedData);
+                Object.keys(parsed).forEach(fy => {
+                    if (financialYears[fy]) {
+                        Object.keys(parsed[fy].data || {}).forEach(month => {
+                            if (financialYears[fy].data[month] !== undefined) {
+                                financialYears[fy].data[month] = parsed[fy].data[month] || [];
+                            }
+                        });
+                    }
+                });
+                updateDataStatus('Data loaded');
+            } catch (e) { console.error('Error loading saved data', e); }
+        }
+    }
+
+    function saveAllData() {
+        if (!systemConfig.ui.autoSaveData) return;
+        const dataToSave = {};
+        Object.keys(financialYears).forEach(fy => {
+            dataToSave[fy] = { data: financialYears[fy].data };
+        });
+        localStorage.setItem('financialYearsData', JSON.stringify(dataToSave));
+        updateDataStatus('Auto-saved');
+    }
+
+    function updateDataStatus(message) {
+        const statusEl = document.getElementById('dataStatusText');
+        const statusContainer = document.getElementById('dataSaveStatus');
+        if (statusEl) statusEl.textContent = message || 'All data saved';
+        if (statusContainer) statusContainer.className = 'data-status saved';
+    }
+
+    window.clearAllSavedData = function() {
+        if (confirm('Clear ALL saved monthly data? This cannot be undone.')) {
+            localStorage.removeItem('financialYearsData');
+            Object.keys(financialYears).forEach(fy => {
+                financialYears[fy].months.forEach(month => {
+                    if (fy === "2025-2026" && month === "Nov 2025") {
+                        financialYears[fy].data[month] = nov2025Data;
+                    } else {
+                        financialYears[fy].data[month] = [];
+                    }
+                });
+            });
+            updateMonthlyDisplay();
+            updateFYDisplay();
+            showToast('All saved data cleared');
+        }
+    };
+
+    window.toggleAutoSave = function() {
+        systemConfig.ui.autoSaveData = document.getElementById('autoSaveData').checked;
+    };
+
+    // ========== YEAR SELECTOR ==========
+    function updateYearSelector() {
+        const container = document.getElementById('yearSelector');
+        container.innerHTML = '';
+        
+        Object.keys(financialYears).forEach(fy => {
+            const btn = document.createElement('button');
+            btn.className = `year-btn ${fy === currentFY ? 'active' : ''}`;
+            btn.onclick = function() { selectFinancialYear(fy); };
+            btn.textContent = `FY ${fy}`;
+            container.appendChild(btn);
+        });
+        
+        if (systemConfig.ui.showAddYearBtn) {
+            const addBtn = document.createElement('button');
+            addBtn.className = 'add-year-btn';
+            addBtn.onclick = openAddYearModal;
+            addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Add New Year';
+            container.appendChild(addBtn);
+        }
+    }
+
+    window.selectFinancialYear = function(fy) {
+        saveAllData();
+        currentFY = fy;
+        document.getElementById('currentFYDisplay').textContent = fy;
+        document.getElementById('fyYearDisplay').textContent = fy;
+        
+        document.querySelectorAll('.year-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        updateMonthSelector();
+        if (financialYears[fy] && financialYears[fy].months.length > 0) {
+            currentMonth = financialYears[fy].months[0];
+        }
+        
+        updateMonthlyDisplay();
+        updateFYDisplay();
+        showToast(`Switched to FY ${fy}`);
+    };
+
+    // ========== ADD YEAR MODAL ==========
+    window.openAddYearModal = function() {
+        document.getElementById('addYearModal').style.display = 'flex';
+        const years = Object.keys(financialYears).sort();
+        const lastYear = years[years.length - 1];
+        if (lastYear) {
+            const start = parseInt(lastYear.split('-')[0]) + 1;
+            const end = parseInt(lastYear.split('-')[1]) + 1;
+            document.getElementById('newYearLabel').value = `${start}-${end}`;
+        }
+    };
+
+    window.closeAddYearModal = function() {
+        document.getElementById('addYearModal').style.display = 'none';
+    };
+
+    window.createNewFinancialYear = function() {
+        const yearLabel = document.getElementById('newYearLabel').value.trim();
+        const startMonth = parseInt(document.getElementById('newYearStartMonth').value);
+        const numMonths = parseInt(document.getElementById('newYearMonths').value) || 12;
+        
+        if (!yearLabel || !/^\d{4}-\d{4}$/.test(yearLabel)) {
+            showToast('Year label must be in format YYYY-YYYY'); return;
+        }
+        
+        if (financialYears[yearLabel]) {
+            showToast(`FY ${yearLabel} already exists`); return;
+        }
+        
+        const startYear = parseInt(yearLabel.split('-')[0]);
+        const endYear = parseInt(yearLabel.split('-')[1]);
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const months = [];
+        
+        for (let i = 0; i < numMonths; i++) {
+            const monthIndex = (startMonth + i) % 12;
+            const year = monthIndex < startMonth ? endYear : startYear;
+            months.push(`${monthNames[monthIndex]} ${year}`);
+        }
+        
+        financialYears[yearLabel] = { months: months, data: {} };
+        months.forEach(month => { financialYears[yearLabel].data[month] = []; });
+        
+        updateYearSelector();
+        updateCurrentFYSelect();
+        closeAddYearModal();
+        showToast(`✅ Financial Year ${yearLabel} created`);
+    };
+
+    function updateCurrentFYSelect() {
+        const select = document.getElementById('currentFY');
+        select.innerHTML = '';
+        Object.keys(financialYears).sort().forEach(fy => {
+            const option = document.createElement('option');
+            option.value = fy;
+            option.textContent = fy;
+            if (fy === currentFY) option.selected = true;
+            select.appendChild(option);
+        });
+    }
+
+    // ========== MONTH SELECTOR ==========
+    function updateMonthSelector() {
+        const container = document.getElementById('monthSelector');
+        container.innerHTML = '';
+        const months = financialYears[currentFY]?.months || [];
+        
+        months.forEach(month => {
+            const btn = document.createElement('button');
+            btn.className = 'month-btn' + (month === currentMonth ? ' active' : '');
+            btn.onclick = function() { selectMonth(month); };
+            btn.textContent = month;
+            container.appendChild(btn);
+        });
+    }
+
+    window.selectMonth = function(month) {
+        saveAllData();
+        currentMonth = month;
+        document.querySelectorAll('.month-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById('appraisalMonth').textContent = month.substring(0, 3);
+        updateMonthlyDisplay();
+        showToast(`Showing data for ${month}`);
+    };
+
+    // ========== RATING CALCULATION ==========
+    function calculateRating(emp, month) {
+        const achievement = (emp.total / emp.target) * 100;
+        const attendance = (emp.present / emp.workingDays) * 100;
+        
+        let productivityScore = 0;
+        if (achievement >= 110) productivityScore = 100;
+        else if (achievement >= 100) productivityScore = 95;
+        else if (achievement >= 95) productivityScore = 90;
+        else if (achievement >= 90) productivityScore = 85;
+        else if (achievement >= 85) productivityScore = 80;
+        else if (achievement >= 80) productivityScore = 75;
+        else if (achievement >= 75) productivityScore = 70;
+        else if (achievement >= 70) productivityScore = 65;
+        else if (achievement >= 60) productivityScore = 55;
+        else productivityScore = 40;
+        
+        let csatScore = (emp.csat / 5) * 100;
+        let attendanceScore = attendance;
+        
+        const totalScore = (productivityScore * systemConfig.weightages.productivity/100) + 
+                          (csatScore * systemConfig.weightages.csat/100) + 
+                          (attendanceScore * systemConfig.weightages.attendance/100);
+        
+        let rating = 1, ratingText = systemConfig.labels[1], ratingClass = "rating-1-badge";
+        if (totalScore >= systemConfig.thresholds[5]) {
+            rating = 5; ratingText = systemConfig.labels[5]; ratingClass = "rating-5-badge";
+        } else if (totalScore >= systemConfig.thresholds[4]) {
+            rating = 4; ratingText = systemConfig.labels[4]; ratingClass = "rating-4-badge";
+        } else if (totalScore >= systemConfig.thresholds[3]) {
+            rating = 3; ratingText = systemConfig.labels[3]; ratingClass = "rating-3-badge";
+        } else if (totalScore >= systemConfig.thresholds[2]) {
+            rating = 2; ratingText = systemConfig.labels[2]; ratingClass = "rating-2-badge";
+        }
+        
+        const subKey = `${emp.code}_${month}`;
+        const subjective = subjectiveRatings[subKey];
+        
+        if (subjective && subjective.final) {
+            return {
+                autoRating: { rating, text: ratingText, class: ratingClass, score: totalScore },
+                finalRating: { 
+                    rating: subjective.final, 
+                    text: systemConfig.labels[subjective.final] || systemConfig.labels[rating],
+                    class: `rating-${subjective.final}-badge`,
+                    score: totalScore 
+                },
+                tlRating: subjective.tl, score: totalScore,
+                productivityScore, csatScore, attendanceScore, achievement, attendance
+            };
+        }
+        return {
+            autoRating: { rating, text: ratingText, class: ratingClass, score: totalScore },
+            finalRating: { rating, text: ratingText, class: ratingClass, score: totalScore },
+            tlRating: null, score: totalScore,
+            productivityScore, csatScore, attendanceScore, achievement, attendance
+        };
+    }
+
+    // ========== UPDATE MONTHLY DISPLAY ==========
+    function updateMonthlyDisplay() {
+        const data = financialYears[currentFY]?.data[currentMonth] || [];
+        const tableBody = document.getElementById('ratingsTableBody');
+        tableBody.innerHTML = '';
+        
+        let ratings = { 1:0, 2:0, 3:0, 4:0, 5:0 };
+        let totalScore = 0;
+        
+        data.forEach(emp => {
+            const ratingInfo = calculateRating(emp, currentMonth);
+            ratings[ratingInfo.finalRating.rating]++;
+            totalScore += ratingInfo.finalRating.rating;
+            
+            const achievement = (emp.total / emp.target) * 100;
+            const attendance = (emp.present / emp.workingDays) * 100;
+            
+            let achievementColor = 'var(--text-primary)';
+            if (achievement >= 100) achievementColor = 'var(--rating-5)';
+            else if (achievement >= 95) achievementColor = 'var(--rating-4)';
+            else if (achievement >= 85) achievementColor = 'var(--rating-3)';
+            else if (achievement >= 70) achievementColor = 'var(--rating-2)';
+            else achievementColor = 'var(--rating-1)';
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${emp.code}</td>
+                <td><strong>${emp.name}</strong></td>
+                <td>${emp.team}</td>
+                <td>${emp.process}</td>
+                <td style="color: ${achievementColor}; font-weight: bold;">${achievement.toFixed(1)}%</td>
+                <td>${emp.total}</td>
+                <td>${emp.target}</td>
+                <td>${achievement.toFixed(1)}%</td>
+                <td>${emp.csat.toFixed(2)}</td>
+                <td>${attendance.toFixed(1)}%</td>
+                <td><span class="rating-badge ${ratingInfo.autoRating.class}">${ratingInfo.autoRating.rating} ★</span></td>
+                <td>${ratingInfo.tlRating ? `<span class="rating-badge rating-${ratingInfo.tlRating}-badge">${ratingInfo.tlRating} ★</span>` : '-'}</td>
+                <td><span class="rating-badge ${ratingInfo.finalRating.class}" title="Score: ${ratingInfo.score.toFixed(1)}">${ratingInfo.finalRating.rating} ★</span></td>
+                <td>
+                    <i class="fas fa-star edit-btn" onclick="quickSubjective('${emp.code}')" title="TL Rating"></i>
+                    <i class="fas fa-chart-line edit-btn" onclick="viewEmployeeDetails('${emp.code}')" title="View Trend"></i>
+                    <i class="fas fa-info-circle edit-btn" onclick="showRatingBreakdown('${emp.code}')" title="Breakdown"></i>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+        
+        const total = data.length;
+        document.getElementById('count5').textContent = ratings[5];
+        document.getElementById('count4').textContent = ratings[4];
+        document.getElementById('count3').textContent = ratings[3];
+        document.getElementById('count2').textContent = ratings[2];
+        document.getElementById('count1').textContent = ratings[1];
+        
+        document.getElementById('pct5').textContent = total ? ((ratings[5]/total)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('pct4').textContent = total ? ((ratings[4]/total)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('pct3').textContent = total ? ((ratings[3]/total)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('pct2').textContent = total ? ((ratings[2]/total)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('pct1').textContent = total ? ((ratings[1]/total)*100).toFixed(1) + '%' : '0%';
+        
+        document.getElementById('ytdAvgRating').textContent = total ? (totalScore / total).toFixed(1) : '0';
+        
+        let topPerformer = data.reduce((max, emp) => {
+            const rating = calculateRating(emp, currentMonth).finalRating.rating;
+            return rating > (max.rating || 0) ? { name: emp.name, rating } : max;
+        }, { name: '-', rating: 0 });
+        document.getElementById('topPerformer').textContent = topPerformer.name.split(' ')[0];
+    }
+
+    // ========== UPDATE FY DISPLAY ==========
+    function updateFYDisplay() {
+        const months = financialYears[currentFY]?.months || [];
+        const fyData = financialYears[currentFY]?.data || {};
+        
+        let totalRatings = { 1:0, 2:0, 3:0, 4:0, 5:0 };
+        let totalCount = 0;
+        
+        const fyBody = document.getElementById('fyTableBody');
+        fyBody.innerHTML = '';
+        
+        employees.filter(emp => emp.status === 'active').forEach(emp => {
+            let monthlyRatings = [];
+            let totalRating = 0;
+            let monthsPresent = 0;
+            
+            months.forEach(month => {
+                const monthData = fyData[month] || [];
+                const empData = monthData.find(e => e.code === emp.code);
+                if (empData) {
+                    const ratingInfo = calculateRating(empData, month);
+                    monthlyRatings.push(ratingInfo.finalRating.rating);
+                    totalRating += ratingInfo.finalRating.rating;
+                    monthsPresent++;
+                    totalRatings[ratingInfo.finalRating.rating]++;
+                    totalCount++;
+                } else {
+                    monthlyRatings.push('-');
+                }
+            });
+            
+            const avgRating = monthsPresent > 0 ? (totalRating / monthsPresent).toFixed(1) : '-';
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${emp.name}</strong></td>
+                <td><span class="employee-status status-${emp.status}">${emp.status}</span></td>
+                ${monthlyRatings.map(r => `<td>${r !== '-' ? r + ' ★' : '-'}</td>`).join('')}
+                <td><strong>${avgRating}</strong></td>
+                <td>${avgRating !== '-' ? `<span class="rating-badge rating-${Math.round(avgRating)}-badge">${Math.round(avgRating)} Star</span>` : '-'}</td>
+            `;
+            fyBody.appendChild(row);
+        });
+        
+        document.getElementById('fyCount5').textContent = totalRatings[5];
+        document.getElementById('fyCount4').textContent = totalRatings[4];
+        document.getElementById('fyCount3').textContent = totalRatings[3];
+        document.getElementById('fyCount2').textContent = totalRatings[2];
+        document.getElementById('fyCount1').textContent = totalRatings[1];
+        
+        document.getElementById('fyPct5').textContent = totalCount ? ((totalRatings[5]/totalCount)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('fyPct4').textContent = totalCount ? ((totalRatings[4]/totalCount)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('fyPct3').textContent = totalCount ? ((totalRatings[3]/totalCount)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('fyPct2').textContent = totalCount ? ((totalRatings[2]/totalCount)*100).toFixed(1) + '%' : '0%';
+        document.getElementById('fyPct1').textContent = totalCount ? ((totalRatings[1]/totalCount)*100).toFixed(1) + '%' : '0%';
+    }
+
+    // ========== POPULATE EMPLOYEE SELECT ==========
+    function populateEmployeeSelect() {
+        const select = document.getElementById('employeeSelect');
+        select.innerHTML = '<option value="">Select Employee</option>';
+        employees.filter(emp => emp.status === 'active').forEach(emp => {
+            const option = document.createElement('option');
+            option.value = emp.code;
+            option.textContent = emp.name;
+            select.appendChild(option);
+        });
+    }
+
+    // ========== LOAD EMPLOYEE TREND ==========
+    window.loadEmployeeTrend = function() {
+        const empCode = document.getElementById('employeeSelect').value;
+        if (!empCode) return;
+        
+        const emp = employees.find(e => e.code === empCode);
+        if (!emp) return;
+        
+        const months = financialYears[currentFY]?.months || [];
+        const monthLabels = months.map(m => m.substring(0, 3));
+        const autoRatings = [], finalRatings = [], productivities = [];
+        
+        months.forEach(month => {
+            const monthData = financialYears[currentFY]?.data[month]?.find(e => e.code === empCode);
+            if (monthData) {
+                const ratingInfo = calculateRating(monthData, month);
+                autoRatings.push(ratingInfo.autoRating.rating);
+                finalRatings.push(ratingInfo.finalRating.rating);
+                productivities.push(ratingInfo.achievement);
+            } else {
+                autoRatings.push(null); finalRatings.push(null); productivities.push(null);
+            }
+        });
+        
+        if (employeeChart) employeeChart.destroy();
+        
+        const ctx = document.getElementById('employeeTrendChart').getContext('2d');
+        employeeChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: monthLabels,
+                datasets: [
+                    { label: 'Auto Rating', data: autoRatings, borderColor: '#94a3b8', borderDash: [5,5], tension: 0.4, yAxisID: 'y' },
+                    { label: 'Final Rating', data: finalRatings, borderColor: '#3b82f6', borderWidth: 3, tension: 0.4, yAxisID: 'y' },
+                    { label: 'Productivity %', data: productivities, borderColor: '#f59e0b', tension: 0.4, yAxisID: 'y1' }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 5, position: 'left', title: { display: true, text: 'Rating' } },
+                    y1: { beginAtZero: true, max: 150, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Productivity %' } }
+                }
+            }
+        });
+        
+        document.getElementById('employeeSubjectiveSection').style.display = 'block';
+        generateSubjectiveFields(empCode);
+    };
+
+    function generateSubjectiveFields(empCode) {
+        const container = document.getElementById('subjectiveRatings');
+        container.innerHTML = '';
+        const months = financialYears[currentFY]?.months || [];
+        
+        months.forEach(month => {
+            const monthData = financialYears[currentFY]?.data[month]?.find(e => e.code === empCode);
+            if (!monthData) return;
+            
+            const ratingInfo = calculateRating(monthData, month);
+            const subKey = `${empCode}_${month}`;
+            const subjective = subjectiveRatings[subKey] || {};
+            
+            const card = document.createElement('div');
+            card.className = 'subjective-card';
+            card.innerHTML = `
+                <div class="subjective-title"><i class="fas fa-calendar"></i> ${month}</div>
+                <div class="rating-stars" id="stars_${empCode}_${month}">
+                    ${[1,2,3,4,5].map(i => `<i class="fas fa-star" style="color: ${i <= (subjective.tl || ratingInfo.autoRating.rating) ? '#f59e0b' : '#94a3b8'};" onclick="setTLRating('${empCode}', '${month}', ${i})"></i>`).join('')}
+                </div>
+                <div style="margin-top: 10px;"><label>Auto Rating: ${ratingInfo.autoRating.rating} ★</label></div>
+                <div style="margin-top: 10px;">
+                    <textarea id="comment_${empCode}_${month}" placeholder="TL Comments" style="width: 100%; padding: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 8px;">${subjective.comment || ''}</textarea>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.setTLRating = function(empCode, month, rating) {
+        const subKey = `${empCode}_${month}`;
+        if (!subjectiveRatings[subKey]) subjectiveRatings[subKey] = {};
+        
+        const monthData = financialYears[currentFY]?.data[month]?.find(e => e.code === empCode);
+        const autoRating = monthData ? calculateRating(monthData, month).autoRating.rating : 3;
+        
+        subjectiveRatings[subKey].tl = rating;
+        subjectiveRatings[subKey].final = Math.round((autoRating + rating) / 2);
+        
+        for (let i = 1; i <= 5; i++) {
+            const star = document.querySelector(`#stars_${empCode}_${month} i:nth-child(${i})`);
+            if (star) star.style.color = i <= rating ? '#f59e0b' : '#94a3b8';
+        }
+        showToast(`TL Rating set to ${rating} ★ for ${month}`);
+    };
+
+    window.saveSubjectiveRatings = function() {
+        const empCode = document.getElementById('employeeSelect').value;
+        if (!empCode) return;
+        
+        const months = financialYears[currentFY]?.months || [];
+        months.forEach(month => {
+            const comment = document.getElementById(`comment_${empCode}_${month}`)?.value;
+            if (comment !== undefined) {
+                const subKey = `${empCode}_${month}`;
+                if (!subjectiveRatings[subKey]) subjectiveRatings[subKey] = {};
+                subjectiveRatings[subKey].comment = comment;
+            }
+        });
+        
+        localStorage.setItem('subjectiveRatings', JSON.stringify(subjectiveRatings));
+        updateMonthlyDisplay();
+        updateFYDisplay();
+        showToast('Subjective ratings saved');
+    };
+
+    window.quickSubjective = function(empCode) {
+        const rating = prompt(`Enter TL Rating (1-5) for ${empCode}:`);
+        if (rating && rating >= 1 && rating <= 5) {
+            setTLRating(empCode, currentMonth, parseInt(rating));
+            saveSubjectiveRatings();
+        }
+    };
+
+    window.showRatingBreakdown = function(empCode) {
+        const emp = financialYears[currentFY]?.data[currentMonth]?.find(e => e.code === empCode);
+        if (!emp) return;
+        
+        const ratingInfo = calculateRating(emp, currentMonth);
+        showToast(`Score: ${ratingInfo.score.toFixed(1)} - ${ratingInfo.finalRating.rating} Star`);
+        alert(`
+📊 Rating Breakdown for ${emp.name} (${currentMonth})
+Achievement: ${ratingInfo.achievement.toFixed(1)}% | Attendance: ${ratingInfo.attendance.toFixed(1)}% | CSAT: ${emp.csat.toFixed(2)}
+📈 Scores: Productivity ${ratingInfo.productivityScore.toFixed(1)} | CSAT ${ratingInfo.csatScore.toFixed(1)} | Attendance ${ratingInfo.attendanceScore.toFixed(1)}
+⚖️ Weightages: Prod ${systemConfig.weightages.productivity}% | CSAT ${systemConfig.weightages.csat}% | Att ${systemConfig.weightages.attendance}%
+🎯 Total: ${ratingInfo.score.toFixed(1)}/100 → ${ratingInfo.finalRating.rating} Star (${ratingInfo.finalRating.text})`);
+    };
+
+    // ========== SUBJECTIVE TABLE ==========
+    function populateSubjectiveTable() {
+        const tbody = document.getElementById('subjectiveTableBody');
+        tbody.innerHTML = '';
+        
+        employees.filter(emp => emp.status === 'active').forEach(emp => {
+            const subKey = `${emp.code}_overall`;
+            const overall = subjectiveRatings[subKey] || {};
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${emp.name}</strong></td>
+                <td><select onchange="updateSubjective('${emp.code}', 'teamwork', this.value)">${[1,2,3,4,5].map(i => `<option value="${i}" ${overall.teamwork == i ? 'selected' : ''}>${i} ★</option>`).join('')}</select></td>
+                <td><select onchange="updateSubjective('${emp.code}', 'communication', this.value)">${[1,2,3,4,5].map(i => `<option value="${i}" ${overall.communication == i ? 'selected' : ''}>${i} ★</option>`).join('')}</select></td>
+                <td><select onchange="updateSubjective('${emp.code}', 'initiative', this.value)">${[1,2,3,4,5].map(i => `<option value="${i}" ${overall.initiative == i ? 'selected' : ''}>${i} ★</option>`).join('')}</select></td>
+                <td><select onchange="updateSubjective('${emp.code}', 'attitude', this.value)">${[1,2,3,4,5].map(i => `<option value="${i}" ${overall.attitude == i ? 'selected' : ''}>${i} ★</option>`).join('')}</select></td>
+                <td><select onchange="updateSubjective('${emp.code}', 'discipline', this.value)">${[1,2,3,4,5].map(i => `<option value="${i}" ${overall.discipline == i ? 'selected' : ''}>${i} ★</option>`).join('')}</select></td>
+                <td id="overall_${emp.code}">${calculateOverallSubjective(overall)} ★</td>
+                <td><input type="text" id="comment_${emp.code}" value="${overall.comment || ''}" placeholder="Comments" style="width: 100%; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 5px; border-radius: 4px;"></td>
+                <td><i class="fas fa-save edit-btn" onclick="saveOverallSubjective('${emp.code}')" title="Save"></i></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    window.updateSubjective = function(empCode, field, value) {
+        const subKey = `${empCode}_overall`;
+        if (!subjectiveRatings[subKey]) subjectiveRatings[subKey] = {};
+        subjectiveRatings[subKey][field] = parseInt(value);
+        const overall = calculateOverallSubjective(subjectiveRatings[subKey]);
+        document.getElementById(`overall_${empCode}`).innerHTML = overall + ' ★';
+    };
+
+    function calculateOverallSubjective(obj) {
+        return ((obj.teamwork || 3) + (obj.communication || 3) + (obj.initiative || 3) + (obj.attitude || 3) + (obj.discipline || 3) / 5).toFixed(1);
+    }
+
+    window.saveOverallSubjective = function(empCode) {
+        const subKey = `${empCode}_overall`;
+        if (!subjectiveRatings[subKey]) subjectiveRatings[subKey] = {};
+        subjectiveRatings[subKey].comment = document.getElementById(`comment_${empCode}`).value;
+        localStorage.setItem('subjectiveRatings', JSON.stringify(subjectiveRatings));
+        showToast('Subjective ratings saved');
+    };
+
+    // ========== EMPLOYEE MANAGEMENT ==========
+    function updateEmployeeGrid() {
+        const grid = document.getElementById('employeeGrid');
+        const searchTerm = document.getElementById('employeeSearch')?.value.toLowerCase() || '';
+        grid.innerHTML = '';
+        
+        employees.forEach(emp => {
+            if (searchTerm && !emp.name.toLowerCase().includes(searchTerm) && !emp.code.includes(searchTerm)) return;
+            
+            const initials = emp.name.split(' ').map(n => n[0]).join('').substring(0, 2);
+            const card = document.createElement('div');
+            card.className = `employee-card ${emp.status === 'inactive' ? 'inactive' : ''}`;
+            card.onclick = () => viewEmployeeDetails(emp.code);
+            card.innerHTML = `
+                <div class="employee-avatar">${initials}</div>
+                <div class="employee-info">
+                    <div class="employee-name">${emp.name} <span class="employee-status status-${emp.status}">${emp.status}</span></div>
+                    <div class="employee-code">${emp.code} · ${emp.team}</div>
+                    <div>${emp.process} · Joined: ${emp.joined}</div>
+                </div>
+                <div class="employee-actions">
+                    <i class="fas fa-edit edit-btn" onclick="event.stopPropagation(); editEmployee('${emp.code}')" title="Edit"></i>
+                    <i class="fas fa-user-${emp.status === 'active' ? 'minus' : 'plus'} delete-btn" onclick="event.stopPropagation(); toggleEmployeeStatus('${emp.code}')" title="${emp.status === 'active' ? 'Deactivate' : 'Activate'}"></i>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        
+        document.getElementById('activeEmployeeCount').textContent = employees.filter(e => e.status === 'active').length;
+    }
+
+    window.openAddEmployeeModal = function() {
+        currentEditEmployee = null;
+        document.getElementById('modalTitle').textContent = 'Add New Agent';
+        document.getElementById('empCode').value = '';
+        document.getElementById('empName').value = '';
+        document.getElementById('empTeam').value = '';
+        document.getElementById('empProcess').value = 'Inbound';
+        document.getElementById('empStatus').value = 'active';
+        populateJoinMonthSelect();
+        document.getElementById('employeeModal').style.display = 'flex';
+    };
+
+    function populateJoinMonthSelect() {
+        const select = document.getElementById('empJoinMonth');
+        select.innerHTML = '';
+        (financialYears[currentFY]?.months || []).forEach(month => {
+            const option = document.createElement('option');
+            option.value = month;
+            option.textContent = month;
+            select.appendChild(option);
+        });
+    }
+
+    window.editEmployee = function(code) {
+        const emp = employees.find(e => e.code === code);
+        if (!emp) return;
+        
+        currentEditEmployee = emp;
+        document.getElementById('modalTitle').textContent = 'Edit Agent';
+        document.getElementById('empCode').value = emp.code;
+        document.getElementById('empName').value = emp.name;
+        document.getElementById('empTeam').value = emp.team;
+        document.getElementById('empProcess').value = emp.process;
+        document.getElementById('empStatus').value = emp.status;
+        populateJoinMonthSelect();
+        document.getElementById('empJoinMonth').value = emp.joined;
+        document.getElementById('employeeModal').style.display = 'flex';
+    };
+
+    window.toggleEmployeeStatus = function(code) {
+        const emp = employees.find(e => e.code === code);
+        if (!emp) return;
+        emp.status = emp.status === 'active' ? 'inactive' : 'active';
+        updateEmployeeGrid();
+        updateFYDisplay();
+        populateEmployeeSelect();
+        showToast(`${emp.name} marked as ${emp.status}`);
+    };
+
+    window.saveEmployee = function() {
+        const code = document.getElementById('empCode').value.trim();
+        const name = document.getElementById('empName').value.trim();
+        const team = document.getElementById('empTeam').value.trim();
+        const process = document.getElementById('empProcess').value;
+        const status = document.getElementById('empStatus').value;
+        const joined = document.getElementById('empJoinMonth').value;
+        
+        if (!code || !name || !team) { showToast('Please fill all required fields'); return; }
+        
+        if (currentEditEmployee) {
+            currentEditEmployee.name = name; currentEditEmployee.team = team; currentEditEmployee.process = process;
+            currentEditEmployee.status = status; currentEditEmployee.joined = joined;
+            showToast('Employee updated');
+        } else {
+            if (employees.some(e => e.code === code)) { showToast('Employee code exists'); return; }
+            employees.push({ code, name, team, process, status, joined });
+            showToast('New agent added');
+        }
+        
+        closeEmployeeModal();
+        updateEmployeeGrid();
+        updateFYDisplay();
+        populateEmployeeSelect();
+        populateSubjectiveTable();
+    };
+
+    window.closeEmployeeModal = function() {
+        document.getElementById('employeeModal').style.display = 'none';
+        currentEditEmployee = null;
+    };
+
+    // ========== UPLOAD HANDLER ==========
+    function handleProductivityUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                let data = [];
+                const fileExt = file.name.split('.').pop().toLowerCase();
+                
+                if (fileExt === 'csv') {
+                    const text = e.target.result;
+                    const lines = text.split('\n').filter(line => line.trim() !== '');
+                    data = lines.map(line => line.split(',').map(cell => cell.trim()));
+                } else {
+                    const workbook = XLSX.read(e.target.result, { type: 'binary' });
+                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                    data = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                }
+                
+                let headerRow = -1;
+                for (let i = 0; i < Math.min(10, data.length); i++) {
+                    if (data[i] && data[i].some(cell => cell && cell.toString().toLowerCase().includes('employee code'))) {
+                        headerRow = i; break;
+                    }
+                }
+                
+                if (headerRow === -1) { showToast('Could not find header row'); return; }
+                
+                const rows = data.slice(headerRow + 1).filter(row => row[2] && row[2].toString().trim() !== '');
+                const newData = [];
+                
+                rows.forEach(row => {
+                    const empCode = row[2]?.toString().trim();
+                    const empName = row[3]?.toString().trim();
+                    const emp = employees.find(e => e.code === empCode || e.name.toLowerCase() === empName?.toLowerCase());
+                    
+                    if (emp && emp.status === 'active') {
+                        const inbound = parseFloat(row[4]) || 0;
+                        const outbound = parseFloat(row[5]) || 0;
+                        const email = parseFloat(row[6]) || 0;
+                        let total = parseFloat(row[7]) || (inbound + outbound + email);
+                        const workingDays = parseFloat(row[8]) || 23;
+                        const absent = parseFloat(row[9]) || 0;
+                        const present = parseFloat(row[10]) || (workingDays - absent);
+                        const target = parseFloat(row[11]) || 1000;
+                        const csat = parseFloat(row[12]) || 3.0;
+                        
+                        newData.push({
+                            code: empCode, name: emp.name, team: emp.team, process: emp.process,
+                            inbound, outbound, email, total, workingDays, absent, present, target, csat,
+                            productivity: target > 0 ? (total / target) * 100 : 0,
+                            attendance: workingDays > 0 ? (present / workingDays) * 100 : 0
+                        });
+                    }
+                });
+                
+                if (newData.length > 0) {
+                    if (!financialYears[currentFY]) financialYears[currentFY] = { months: [], data: {} };
+                    financialYears[currentFY].data[currentMonth] = newData;
+                    saveAllData();
+                    updateMonthlyDisplay();
+                    updateFYDisplay();
+                    showToast(`✅ Loaded ${newData.length} records for ${currentMonth}`);
+                } else showToast('⚠️ No valid employee records found');
+            } catch (error) {
+                showToast('❌ Error parsing file');
+            }
+        };
+        
+        if (file.name.endsWith('.csv')) reader.readAsText(file);
+        else reader.readAsBinaryString(file);
+        event.target.value = '';
+    }
+
+    // ========== EXPORT FUNCTIONS ==========
+    window.exportAppraisalReport = function() {
+        const months = financialYears[currentFY]?.months || [];
+        const headers = ['Employee', 'Status', ...months, 'Average', 'Final Rating', 'TL Comments'];
+        const data = [];
+        
+        employees.filter(emp => emp.status === 'active').forEach(emp => {
+            const row = [emp.name, emp.status];
+            let totalRating = 0, monthsPresent = 0;
+            
+            months.forEach(month => {
+                const monthData = financialYears[currentFY]?.data[month]?.find(e => e.code === emp.code);
+                if (monthData) {
+                    const ratingInfo = calculateRating(monthData, month);
+                    row.push(ratingInfo.finalRating.rating);
+                    totalRating += ratingInfo.finalRating.rating;
+                    monthsPresent++;
+                } else row.push('-');
+            });
+            
+            const avg = monthsPresent > 0 ? (totalRating / monthsPresent).toFixed(1) : '-';
+            row.push(avg);
+            row.push(avg !== '-' ? Math.round(avg) : '-');
+            row.push(subjectiveRatings[`${emp.code}_overall`]?.comment || '');
+            data.push(row);
+        });
+        
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers, ...data]), 'Appraisal Report');
+        XLSX.writeFile(wb, `Appraisal_Report_${currentFY}.xlsx`);
+        showToast('Report exported');
+    };
+
+    window.exportSubjectiveRatings = function() {
+        const headers = ['Employee', 'Team Work', 'Communication', 'Initiative', 'Attitude', 'Discipline', 'Overall', 'Comments'];
+        const data = [];
+        
+        employees.filter(emp => emp.status === 'active').forEach(emp => {
+            const overall = subjectiveRatings[`${emp.code}_overall`] || {};
+            const teamwork = overall.teamwork || 3;
+            const communication = overall.communication || 3;
+            const initiative = overall.initiative || 3;
+            const attitude = overall.attitude || 3;
+            const discipline = overall.discipline || 3;
+            const avg = ((teamwork + communication + initiative + attitude + discipline) / 5).toFixed(1);
+            data.push([emp.name, teamwork, communication, initiative, attitude, discipline, avg, overall.comment || '']);
+        });
+        
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers, ...data]), 'Subjective Ratings');
+        XLSX.writeFile(wb, `Subjective_Ratings_${currentFY}.xlsx`);
+        showToast('Subjective ratings exported');
+    };
+
+    window.downloadTemplate = function() {
+        const headers = ['Group', 'Process', 'Employee Code', 'Name', 'Inbound', 'Outbound', 'Email', 'Total', 'Working Days', 'Absent', 'Present', 'Target', 'CSAT'];
+        const data = nov2025Data.map(emp => [
+            emp.process === 'Inbound' ? 'Inbound' : 'Outbound', emp.team, emp.code, emp.name,
+            emp.inbound, emp.outbound, emp.email, emp.total, 23, emp.absent, emp.present, emp.target, emp.csat
+        ]);
+        
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers, ...data]), 'Template');
+        XLSX.writeFile(wb, 'Monthly_Productivity_Template.xlsx');
+        showToast('Template downloaded');
+    };
+
+    window.viewEmployeeDetails = function(code) {
+        const emp = employees.find(e => e.code === code);
+        if (emp) {
+            document.getElementById('employeeSelect').value = code;
+            switchTab('trend');
+            loadEmployeeTrend();
+        }
+    };
+
+    function updateManagerGrid() {
+        const grid = document.getElementById('managerGrid');
+        if (!grid) return;
+        
+        const managers = [
+            { initials: 'MW', name: 'Mohammed Waseem', role: 'Senior Manager · INS', color: 'linear-gradient(135deg, #f59e0b, #ef4444)', kra: [85,90,75,88,92,95] },
+            { initials: 'RP', name: 'Ram Prakash', role: 'Manager · INS', color: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', kra: [82,88,70,85,90,88] },
+            { initials: 'RR', name: 'Rahul Raghavan', role: 'Manager · Customer Support', color: 'linear-gradient(135deg, #10b981, #059669)', kra: [79,85,72,83,87,91] }
+        ];
+        
+        grid.innerHTML = managers.map(m => `
+            <div class="manager-card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: ${m.color}; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">${m.initials}</div>
+                    <div><div class="manager-name">${m.name}</div><div class="manager-role">${m.role}</div></div>
+                </div>
+                <div class="kra-progress"><div class="progress-label"><span>Core Tasks (35%)</span><span>${m.kra[0]}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${m.kra[0]}%"></div></div></div>
+                <div class="kra-progress"><div class="progress-label"><span>Stake Holder (15%)</span><span>${m.kra[1]}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${m.kra[1]}%"></div></div></div>
+                <div class="kra-progress"><div class="progress-label"><span>Entrepreneurial (10%)</span><span>${m.kra[2]}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${m.kra[2]}%"></div></div></div>
+                <div class="kra-progress"><div class="progress-label"><span>Training (20%)</span><span>${m.kra[3]}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${m.kra[3]}%"></div></div></div>
+                <div class="kra-progress"><div class="progress-label"><span>Recruitment (10%)</span><span>${m.kra[4]}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${m.kra[4]}%"></div></div></div>
+                <div class="kra-progress"><div class="progress-label"><span>Engagement (10%)</span><span>${m.kra[5]}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${m.kra[5]}%"></div></div></div>
+            </div>
+        `).join('');
+    }
+
+    // ========== CONFIGURATION FUNCTIONS ==========
+    function loadSavedConfig() {
+        const saved = localStorage.getItem('systemConfig');
+        if (saved) try { systemConfig = { ...systemConfig, ...JSON.parse(saved) }; } catch(e) {}
+    }
+
+    function updateConfigUI() {
+        document.getElementById('prodWeight').value = systemConfig.weightages.productivity;
+        document.getElementById('prodWeightValue').textContent = systemConfig.weightages.productivity + '%';
+        document.getElementById('csatWeight').value = systemConfig.weightages.csat;
+        document.getElementById('csatWeightValue').textContent = systemConfig.weightages.csat + '%';
+        document.getElementById('attWeight').value = systemConfig.weightages.attendance;
+        document.getElementById('attWeightValue').textContent = systemConfig.weightages.attendance + '%';
+        
+        document.getElementById('threshold5').value = systemConfig.thresholds[5];
+        document.getElementById('threshold4').value = systemConfig.thresholds[4];
+        document.getElementById('threshold3').value = systemConfig.thresholds[3];
+        document.getElementById('threshold2').value = systemConfig.thresholds[2];
+        
+        document.getElementById('label5').value = systemConfig.labels[5];
+        document.getElementById('label4').value = systemConfig.labels[4];
+        document.getElementById('label3').value = systemConfig.labels[3];
+        document.getElementById('label2').value = systemConfig.labels[2];
+        document.getElementById('label1').value = systemConfig.labels[1];
+        
+        document.getElementById('showAddYearBtn').checked = systemConfig.ui.showAddYearBtn;
+        document.getElementById('autoSaveData').checked = systemConfig.ui.autoSaveData;
+        
+        updateCurrentFYSelect();
+        updateTotalWeightage();
+    }
+
+    window.updateWeightage = function(type, value) {
+        systemConfig.weightages[type] = parseInt(value);
+        document.getElementById(type + 'WeightValue').textContent = value + '%';
+        updateTotalWeightage();
+    };
+
+    function updateTotalWeightage() {
+        const total = systemConfig.weightages.productivity + systemConfig.weightages.csat + systemConfig.weightages.attendance;
+        document.getElementById('totalWeightage').textContent = total + '%';
+        document.getElementById('totalWeightage').style.color = total === 100 ? 'var(--accent-success)' : 'var(--accent-danger)';
+    }
+
+    window.updateThresholds = function() {
+        systemConfig.thresholds[5] = parseInt(document.getElementById('threshold5').value);
+        systemConfig.thresholds[4] = parseInt(document.getElementById('threshold4').value);
+        systemConfig.thresholds[3] = parseInt(document.getElementById('threshold3').value);
+        systemConfig.thresholds[2] = parseInt(document.getElementById('threshold2').value);
+    };
+
+    window.toggleAddYearButton = function() {
+        systemConfig.ui.showAddYearBtn = document.getElementById('showAddYearBtn').checked;
+        updateYearSelector();
+    };
+
+    window.changeCurrentFY = function() {
+        const newFY = document.getElementById('currentFY').value;
+        selectFinancialYear(newFY);
+    };
+
+    window.saveConfiguration = function() {
+        systemConfig.labels[5] = document.getElementById('label5').value;
+        systemConfig.labels[4] = document.getElementById('label4').value;
+        systemConfig.labels[3] = document.getElementById('label3').value;
+        systemConfig.labels[2] = document.getElementById('label2').value;
+        systemConfig.labels[1] = document.getElementById('label1').value;
+        
+        localStorage.setItem('systemConfig', JSON.stringify(systemConfig));
+        updateMonthlyDisplay();
+        updateFYDisplay();
+        showToast('Configuration saved');
+    };
+
+    window.resetToDefault = function() {
+        systemConfig = {
+            currentFY: "2025-2026", fyStartMonth: 3, fyMonths: 12,
+            weightages: { productivity: 50, csat: 30, attendance: 20 },
+            thresholds: { 5: 95, 4: 85, 3: 70, 2: 50, 1: 0 },
+            labels: { 5: "Outstanding", 4: "Exceeds Expectations", 3: "Meets Expectations", 2: "Needs Improvement", 1: "Poor - Action Required" },
+            ui: { showAddYearBtn: true, autoSaveData: true }
+        };
+        updateConfigUI();
+        updateYearSelector();
+        updateMonthlyDisplay();
+        showToast('Reset to default');
+    };
+
+    window.exportConfiguration = function() {
+        const blob = new Blob([JSON.stringify(systemConfig, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `appraisal_config_${currentFY}.json`;
+        a.click();
+        showToast('Configuration exported');
+    };
+
+    window.importConfiguration = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                systemConfig = JSON.parse(e.target.result);
+                updateConfigUI();
+                updateYearSelector();
+                updateMonthlyDisplay();
+                showToast('Configuration imported');
+            } catch (error) { showToast('Error importing'); }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    };
+
+    window.editManagerKRA = function(manager) { showToast(`Edit KRA for ${manager}`); };
+    window.viewManagerDetails = function(manager) { showToast(`Viewing details for ${manager}`); };
+</script>
+</body>
+</html>
